@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>엘스파 프리뷰 제품 신청서</title>
 <meta name="description" content="LFmall 엘스파 프리뷰 제품 신청서를 작성합니다.">
-<!-- 검색결과에 싣지 않는다. 홈을 거쳐 들어오는 페이지라 색인할 이유가 없다.
-     robots.txt 의 Disallow 대신 여기서 막는다(Disallow 는 경로를 노출시킨다). -->
+
 <meta name="robots" content="noindex, follow">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/static/pretendard.min.css"
@@ -15,14 +14,10 @@
 <link rel="stylesheet" href="styles.css">
 
 <script>
-  /* ── 모집 기간 ───────────────────────────────────────────────────
-     index.html 제품 카드의 data-start / data-end 와 같은 값이어야 한다.
-     시즌이 바뀌면 (1) 여기 두 줄 (2) index.html 의 카드 날짜
-     (3) Apps Script 의 SEASON_START / SEASON_END 를 함께 고친다. */
+
   var SEASON_START = '2026-11-30T10:00';
   var SEASON_END   = '2026-12-07T10:00';
 
-  /* 폼이 잠깐 보였다 사라지지 않도록 화면을 그리기 전에 상태를 정한다. */
   (function () {
     function t(v) { return new Date(v + ':00+09:00').getTime(); }
     var now = Date.now();
@@ -50,12 +45,9 @@
         <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"
                aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
-        <!-- ============ 엘스파 회원 확인 ============ -->
         <div class="field gate" id="lespaGate">
           <label>엘스파 가입 상태 <span class="req" aria-hidden="true">*</span></label>
-          <!-- 체크박스 하나는 읽지 않고 눌러지므로 세 갈래로 나눠 한 번 읽게 한다.
-               '아직'을 고르면 아래 항목이 잠긴 채 가입 안내만 보인다.
-               승인 대기도 신청할 수 있다. 엘스파 승인과 프리뷰 선정을 함께 검토하기 때문이다. -->
+
           <span class="hint">엘스파 프리뷰는 엘스파(LF 스타일 파트너) 회원을 대상으로 합니다. 선정 전 엘스파 가입 내역을 확인합니다.</span>
 
           <div class="gate__opts" id="lespaBox" role="radiogroup" aria-label="엘스파 가입 상태">
@@ -81,7 +73,6 @@
 
         <hr class="divider" id="gateDivider" style="margin-block:4px 22px">
 
-        <!-- 신청 제품 -->
         <div class="field">
           <label id="productLabel">신청 제품 <span class="req" aria-hidden="true">*</span></label>
           <div class="combo" id="productCombo">
@@ -192,7 +183,6 @@
           <input type="hidden" name="productName" id="productName">
         </div>
 
-        <!-- 사이즈 -->
         <div class="field" id="sizeField">
           <label>희망 사이즈 <span class="req" aria-hidden="true">*</span></label>
           <span class="hint">선택한 제품에 맞는 사이즈가 표시됩니다.</span>
@@ -200,7 +190,6 @@
           </div>
         </div>
 
-        <!-- LF몰 아이디 -->
         <div class="field">
           <label for="memberId">LF몰 아이디 <span class="req" aria-hidden="true">*</span></label>
           <span class="hint">엘스파 가입에 사용한 LF몰 아이디를 정확히 입력해 주세요. 가입 내역 확인과 선정자 안내에 사용됩니다.</span>
@@ -209,7 +198,6 @@
 
         <hr class="divider" style="margin-block:8px 22px">
 
-        <!-- 동의 -->
         <div class="field">
           <div class="consent">
             <div class="consent__all">
@@ -240,10 +228,9 @@
       </form>
     </div>
 
-    <!-- 모집 기간이 아닐 때 폼 대신 보이는 자리. 기간 판정은 <head> 의 스크립트가 한다. -->
     <div class="form-closed">
       <p class="form-closed__lead" id="closedLead">모집이 종료되었습니다.</p>
-      <!-- 첫 줄은 스크립트의 NEXT_OPEN_TEXT 가 채운다. 오픈일이 지나면 사라진다. -->
+
       <p class="form-closed__next" id="closedNext" hidden></p>
       <p class="form-closed__body">엘스파 프리뷰는 <span class="nowrap">‘LF 스타일 파트너’만</span> <span class="nowrap">신청할 수 있어요</span><br>
         미리 가입해 두시면 오픈 당일 바로 신청 가능합니다</p>
@@ -253,7 +240,6 @@
   </div>
 </main>
 
-<!-- ============ 푸터 ============ -->
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
@@ -263,90 +249,12 @@
       </a>
     </div>
     <div class="site-footer__meta">
-      <!--
-      <nav aria-label="하단 메뉴">
-        <a class="is-strong" href="https://www.lfmall.co.kr/app/terms/process" target="_blank" rel="noopener">개인정보 처리방침</a>
-      </nav>
-      -->
+
       <small>© 2026 LFmall</small>
     </div>
   </div>
 </footer>
 
-<!-- ============ 약관 모달 ============ -->
-
-<!--
-     <span></span> 자리를 <button type="button" class="consent__view" data-modal="modalPrivacy">약관보기</button>
-     로 되돌리면 됩니다.
-<div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivacyTitle" hidden>
-  <div class="modal__backdrop"></div>
-  <div class="modal__panel">
-    <div class="modal__head">
-      <h2 id="modalPrivacyTitle">(필수) 개인정보 수집 및 이용 동의</h2>
-      <button type="button" class="modal__close" data-close aria-label="닫기">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal__body terms">
-      <p>LF는 아래의 목적으로 개인정보를 수집 및 이용하며, 회원의 개인정보를 안전하게 처리하는데 최선을 다하고 있습니다. 아래의 내용을 확인 후 동의하여 주시기 바랍니다.</p>
-
-      <div class="terms-scroll">
-        <table class="terms-table">
-          <thead>
-            <tr>
-              <th scope="col">유형</th>
-              <th scope="col">수집 및 이용 목적</th>
-              <th scope="col">수집 및 이용 항목</th>
-              <th scope="col">보유 및 이용 기간</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" rowspan="3">필수</th>
-              <td>
-                <ul>
-                  <li>엘스파 프리뷰 선정, 선정자 본인 확인 및 발표, 제품 배송</li>
-                  <li>고지 및 안내사항 전달</li>
-                  <li>고객 상담 및 불만, 민원 사무 처리</li>
-                </ul>
-              </td>
-              <td>LF몰 아이디</td>
-              <td><span class="keep">탈퇴 요청 5일 후 지체없이 파기</span></td>
-            </tr>
-            <tr>
-              <td><ul><li>엘스파 프리뷰 활동 확인 및 관리</li></ul></td>
-              <td>선정자의 LF몰 엘스파 프리뷰 서비스 이용 내역</td>
-              <td><span class="keep">선정일로부터 1개월간 보관 후 파기</span></td>
-            </tr>
-            <tr>
-              <td>
-                <ul>
-                  <li>제품·서비스 이용 실적 정보 통계·분석</li>
-                  <li>제품·서비스 개선 및 추천, 불법·부정 이용 방지</li>
-                </ul>
-              </td>
-              <td>LF몰 이용 내역(구매, 후기, 엘스파 프리뷰 서비스 이용 내역)</td>
-              <td>
-                <span class="keep">내부 방침에 의해 엘스파 프리뷰 불량 이용자의 재신청 방지를 위해 아이디는 최대 1년 간 보관 후 파기합니다.</span>
-                <br><br>
-                단, <span class="keep">관계 법령에 따라 일정 기간 보존해야 하는 경우 해당 기간 보관 후 파기합니다.</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="note">수집된 개인정보는 위의 목적 외 다른 목적으로는 이용하지 않으며 미선정자의 개인정보는 즉시 파기합니다.</p>
-      <p class="note">필수적인 개인정보 수집 및 이용에 동의하지 않을 권리가 있습니다. 다만, 동의하지 않을 경우 엘스파 프리뷰 신청이 제한됩니다.</p>
-    </div>
-    <div class="modal__foot">
-      <button type="button" class="btn btn--black" data-close>닫기</button>
-    </div>
-  </div>
-</div>
-      -->
-
-<!-- 선정자 패널티 정책 동의 -->
 <div class="modal" id="modalPenalty" role="dialog" aria-modal="true" aria-labelledby="modalPenaltyTitle" hidden>
   <div class="modal__backdrop"></div>
   <div class="modal__panel">
@@ -394,8 +302,6 @@
 
   var LESPA_JOIN_URL = 'https://affiliator.lfmall.co.kr/aff_join/index.html';
 
-  /* 다음 시즌 오픈 안내. index.html 의 NEXT_OPEN · NEXT_OPEN_TEXT 와 같은 값으로 둔다.
-     이 시각이 지나면 문장이 사라져 지난 날짜를 약속하지 않는다. */
   var NEXT_OPEN      = '2026-11-30T10:00';
   var NEXT_OPEN_TEXT = '다음 모집은 11월 30일(월) 오전 10시에 열려요!';
 
@@ -405,8 +311,6 @@
     return now < t(SEASON_START) ? 'soon' : (now < t(SEASON_END) ? 'open' : 'closed');
   }
 
-  /* 모집 기간이 아니면 폼 대신 안내를 보여준다(보이고 숨기는 것은 CSS).
-     폼을 열어둔 채 마감을 넘기는 경우가 있어 30초마다 다시 확인한다. */
   function applySeasonGate() {
     var state = seasonState();
     document.documentElement.dataset.season = state;
@@ -415,7 +319,6 @@
       (state === 'soon') ? '아직 모집 시작 전입니다.' : '모집이 종료되었습니다.';
     document.getElementById('closedJoin').href = LESPA_JOIN_URL;
 
-    /* 오픈일이 아직 남았을 때만 날짜를 알린다 */
     var nextEl = document.getElementById('closedNext');
     var show = NEXT_OPEN &&
       Date.now() < new Date(NEXT_OPEN + ':00+09:00').getTime();
@@ -448,7 +351,6 @@
     submitBtnEl.disabled = locked;
   }
 
-  /* 고른 값. 아무것도 고르지 않았으면 빈 문자열 */
   function lespaValue() {
     var r = applyFormEl.querySelector('input[name="lespaMember"]:checked');
     return r ? r.value : '';
@@ -456,7 +358,7 @@
 
   function syncGate() {
     var v = lespaValue();
-    /* 가입완료 · 승인대기 두 경우만 신청할 수 있다 */
+
     setLocked(!(v === '가입완료' || v === '승인대기'));
     gateNote.hidden = (v !== '미가입');
   }
@@ -466,8 +368,6 @@
   });
   syncGate();
 
-  /* 제품별 고를 수 있는 사이즈. 빈 배열이면 사이즈 선택을 숨기고 '단일' 로 기록한다.
-     2차는 8종 모두 액세서리라 고를 사이즈가 없다. */
   var SIZES = {
     'F6HWXX00636': [],
     'JAMU6F712G3': [],
@@ -651,16 +551,12 @@
   var form      = document.getElementById('applyForm');
   var errEl     = document.getElementById('formError');
   var submitBtn = form.querySelector('button[type="submit"]');
-  var SUBMIT_LABEL   = submitBtn.textContent;   /* '신청서 제출하기' */
-  var VALIDATION_MSG = errEl.textContent;       /* 입력 누락 안내 */
+  var SUBMIT_LABEL   = submitBtn.textContent;
+  var VALIDATION_MSG = errEl.textContent;
 
-  /* ── LF몰 아이디 정리 ──────────────────────────────────────────
-     앞뒤 공백, 중간 공백, 전각 영문·숫자, 눈에 보이지 않는 문자를 없앤다.
-     대소문자는 바꾸지 않는다. LF몰 로그인이 구분할 수 있어서다.
-     입력칸을 벗어날 때 한 번, 제출할 때 한 번 더 정리한다. */
   function cleanId(v) {
     var t = String(v == null ? '' : v);
-    if (t.normalize) t = t.normalize('NFKC');          /* ａｂ１２ → ab12 */
+    if (t.normalize) t = t.normalize('NFKC');
     return t.replace(/[\s\u200B-\u200D\u2060\uFEFF]/g, '');
   }
 
@@ -703,9 +599,6 @@
       location.href = 'complete.html?product=' + encodeURIComponent(data.productName || '');
     }
 
-    /* 접수되지 않았을 때 — 완료 페이지로 보내지 않고 이 자리에서 알린다.
-       다시 눌러도 안전하다. 서버가 같은 LF몰 아이디를 중복으로 걸러내므로
-       이미 저장됐는데 응답만 못 받은 경우에도 두 번 접수되지 않는다. */
     function showFailure() {
       submitBtn.disabled = false;
       submitBtn.textContent = SUBMIT_LABEL;
@@ -715,7 +608,6 @@
       try { errEl.scrollIntoView({ block: 'center' }); } catch (e) {}
     }
 
-    /* 폼을 열어둔 채 마감을 넘긴 경우 — 보내지 않고 안내로 바꾼다. */
     if (seasonState() !== 'open') { applySeasonGate(); window.scrollTo(0, 0); return; }
 
     if (!ENDPOINT) { goComplete(); return; }
@@ -723,7 +615,6 @@
     submitBtn.disabled = true;
     submitBtn.textContent = '제출 중...';
 
-    /* 서버가 응답하지 않으면 20초에서 끊는다. '제출 중...' 에 갇히지 않게 한다. */
     var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
     var killer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
 
@@ -736,7 +627,7 @@
       .then(function (res) {
         clearTimeout(killer);
         if (res && res.ok) { goComplete(); return; }
-        /* 마감을 막 넘겨 서버가 거절한 경우 */
+
         if (seasonState() !== 'open') { applySeasonGate(); window.scrollTo(0, 0); return; }
         showFailure();
       })
