@@ -1196,6 +1196,9 @@ body.no-scroll { overflow: hidden; }
 
 .season-next { display: none; text-align: center; padding: 2px 0 70px; }
 :root[data-season="closed"] .season-next { display: block; }
+
+/* 모집이 끝나면 지난 일정은 내린다 — 참여 방법 안내의 진행 일정 */
+:root[data-season="closed"] .season-hide { display: none; }
 .season-next__lead {
   margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--ink);
   word-break: keep-all;   /* 오픈일 문구가 길어져도 단어 중간에서 끊기지 않게 */
